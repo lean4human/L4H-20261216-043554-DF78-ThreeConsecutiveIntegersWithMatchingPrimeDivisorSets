@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "是否存在正整数 $x<y$，使下列三个等式同时成立？",
+      "id": "ordered-positive-starts",
+      "lean_fragment": "∃ x y : ℕ,\n  0 < x ∧ x < y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$, let $P(m)$ be the set of primes dividing $m$. In particular, $P(1)=\\varnothing$.",
+      "id": "prime-divisor-sets",
+      "lean_fragment": "x.primeFactors = y.primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(x)=P(y)",
+      "id": "offset-zero",
+      "lean_fragment": "x.primeFactors = y.primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(x+1)=P(y+1)",
+      "id": "offset-one",
+      "lean_fragment": "(x + 1).primeFactors = (y + 1).primeFactors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(x+2)=P(y+2).",
+      "id": "offset-two",
+      "lean_fragment": "(x + 2).primeFactors = (y + 2).primeFactors",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca6dffc2d42c2f8162f75b91d0735534cc607b14",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement records the existence question with ordered positive starts and one equality of prime divisor sets at each of the three positions.",
+      "credit": "Thomas F. Bloom’s index attributes Problem 850 to Paul Erdős. The 1996 Er96b publisher preview confirms the chapter citation. The first printed wording, exact page and year of the three-term question remain unverified. Shorey and Tijdeman gave the negative answer under Baker’s explicit abc conjecture in their 2016 Theorem 9.1.",
+      "motivation": "The question asks whether the prime divisors of each term can repeat in the same order in two triples of consecutive positive integers. Settling the existence of such a pair answers the three-term question.",
+      "statement": "Are there positive integers $x<y$ for which all three equalities hold?\n\n$$\nP(x)=P(y),\\qquad P(x+1)=P(y+1),\\qquad P(x+2)=P(y+2).\n$$",
+      "title": "The three-term Erdős–Woods question on matching prime divisor sets"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 陈述用从小到大排列的两个正整数作为起点，并在三个对应位置分别写出素因子集合相等，供证明或否证。",
+      "credit": "托马斯·布卢姆编的索引将第 850 题归于保罗·埃尔德什。1996 年 Er96b 的出版社预览确认了章节书目，精确三项提问的首发原句、原页和年份仍待核。肖里与泰德曼 2016 年的定理 9.1 在贝克的显式 abc 猜想下给出否定答案。",
+      "motivation": "这道题询问两组连续正整数的三项，能否在每个对应位置拥有相同的素因子集合。证明或否证这样的两组整数存在，就能回答三项提问。",
+      "statement": "是否存在正整数 $x<y$，使下列三个等式同时成立？\n\n$$\nP(x)=P(y),\\qquad P(x+1)=P(y+1),\\qquad P(x+2)=P(y+2).\n$$",
+      "title": "埃尔德什–伍兹问题的三项逐项素因子集相同版本"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-043554-DF78-ThreeConsecutiveIntegersWithMatchingPrimeDivisorSets",
+  "review_scope": {
+    "boundary_cases": "起点为 1 时，首项集合为空，任何较大的正整数都有素因子。固定上游允许自然数零，首项等式会迫使另一端为 1，下一项的 1 和 2 随即失配。",
+    "correspondence": {
+      "conclusion": "冻结目标询问是否存在满足三个集合等式的起点对。证明给出肯定答案，否证给出否定答案。",
+      "correspondence": "三处 Nat.primeFactors 等式依次对应两个起点、各加一、各加二。相等关系对交换起点对称，因此可按从小到大排列。固定的 Formal Conjectures 自然数目标也无法用零作见证。",
+      "definitions": "中英假设把 P(m) 定义为整除正整数 m 的素数集合，并给出 P(1) 为空集。Nat.primeFactors 对每个正整数给出同一个有限集。",
+      "hypotheses": "两个起点属于自然数且满足 0 < x 和 x < y。题面与 Lean 的存在目标均独立于贝克的显式 abc 猜想。",
+      "reviewer": "site-review-el8j0qoJMPUpc5Oa1aqvNnFz5RaNF1VehkVPyaAdv8o",
+      "scope": "1963 年第 60 题给出前两项的参数族。1980 年文章用最小公倍数比较全段并集。2016 年定理 9.1 在贝克的显式 abc 猜想下排除三项见证。1996 年 Er96b 的精确原页仍待核。",
+      "source_statement": "Erdős Problems 第 850 题题首询问两个不同起点能否在三个对应位置具有相同的素因子。Shorey 与 Tijdeman 2016 年定理 9.1 用正整数起点表述同一条件。"
+    },
+    "dependencies": "冻结 Lean 文件导入 Mathlib。集合语义由 Nat.mem_primeFactors_of_ne_zero、Nat.primeFactors_one 和 Nat.primeFactors_eq_empty 核对。Baker 猜想是引文中定理 9.1 的前提。",
+    "domains": "x 和 y 都取正整数，偏移固定为 0、1、2，不要求两组整数互不相交。每个素因子集合中的元素是整除该项的素数，因子的重数不计入。",
+    "nonvacuity": "例如正整数起点 2 和 8 满足排序并匹配偏移 0、1，偏移 2 的 4 和 10 分别含素因子集合 {2} 和 {2, 5}。前两项成立无法代替检验第三项。",
+    "preparer": "site-publication-ca6dffc2d42c2f8162f75b91d0735534cc607b14",
+    "reviewer": "site-review-el8j0qoJMPUpc5Oa1aqvNnFz5RaNF1VehkVPyaAdv8o",
+    "source_sha256": "d1811b1e1f1344f09a36bb30d54722e627656b8de01aa428e0aa3ac1059fa6a5",
+    "target_digest": "e03902a61aca315d15c9484e1284dfe4a723495aa404f31c0e681081a65ac1f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Opening question of Erdős Problems, Problem 850. The exact positive-integer predicate and its conditional exclusion are in Shorey and Tijdeman, 2016, section 9, Theorem 9.1.",
+    "path": "README.md",
+    "prior_credit": "The index attributes Problem 850 to Paul Erdős under the name Erdős–Woods. The first primary wording and year of the exact three-term question remain unverified. Thomas F. Bloom edited the indexed formulation. Shorey and Tijdeman proved the negative answer assuming Baker’s explicit abc conjecture.",
+    "revision": "ca6dffc2d42c2f8162f75b91d0735534cc607b14",
+    "sha256": "d1811b1e1f1344f09a36bb30d54722e627656b8de01aa428e0aa3ac1059fa6a5"
+  },
+  "source_digest": "d1811b1e1f1344f09a36bb30d54722e627656b8de01aa428e0aa3ac1059fa6a5",
+  "sources": {
+    "README.md": {
+      "sha256": "d1811b1e1f1344f09a36bb30d54722e627656b8de01aa428e0aa3ac1059fa6a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ x y : ℕ,\n  0 < x ∧ x < y ∧\n    x.primeFactors = y.primeFactors ∧\n    (x + 1).primeFactors = (y + 1).primeFactors ∧\n    (x + 2).primeFactors = (y + 2).primeFactors\n\n)\n",
+    "state": "preparing",
+    "target_digest": "e03902a61aca315d15c9484e1284dfe4a723495aa404f31c0e681081a65ac1f9"
+  },
+  "target_id": "proposition"
+}

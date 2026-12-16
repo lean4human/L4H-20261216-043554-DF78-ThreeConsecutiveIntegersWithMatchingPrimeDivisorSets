@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "冻结目标排除零并保留 1 为正整数。固定上游若以零为一端，候选另一端只能是 1，下一位置的 1 和 2 无法匹配。",
+      "clause": "ordered-positive-starts",
+      "conclusion": "两个起点受同一组条件和三个集合等式约束，因此 Lean 的见证给出题面所问的一对起点。",
+      "definitions": "x 和 y 分别是两组相邻整数的第一项，每组随后的两项由起点依次加一和加二得到。",
+      "dependencies": "起点使用自然数的严格序，正性由严格序的传递性传播至 y。冻结目标直接列出约束。",
+      "hypotheses": "0 < x 与 x < y 共同保证两个起点均为正整数且互异。交换起点可将任何互异的见证对排成升序。",
+      "nonvacuity": "例如 2 和 8 满足两个起点的正性与排序条件。三个集合等式仍须对同一对起点另行检验。",
+      "quantifiers": "题面询问是否存在两个起点，Lean 在同一存在量词下绑定 x 和 y 两个自然数。",
+      "scope_and_credit": "正整数范围与 Shorey 和 Tijdeman 定理 9.1 一致。题首的存在性问题来自布卢姆编的第 850 题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib 的 Nat.primeFactors_one 给出 1 的素因子集为空，和中英稿中的特例完全对应。",
+      "clause": "prime-divisor-sets",
+      "conclusion": "Lean 有限集相等对应两个整数的素因子集合相等，适用于题面中的三组配对比较。",
+      "definitions": "Nat.primeFactors 是自然数的有限素因子集。同一个素数只出现一次，因此它与题面 P(m) 所取的集合一致。",
+      "dependencies": "已核固定 Mathlib 源码 PrimeFin.lean 的 Nat.mem_primeFactors_of_ne_zero 和 Nat.primeFactors_one。",
+      "hypotheses": "成员条件的等价式使用 m 非零。两个正整数起点和它们的非负偏移均满足这个前提。",
+      "nonvacuity": "P(1) 为空，P(2) 含素数 2。集合定义能区分这两个正整数的素因子。",
+      "quantifiers": "定义适用于每个正整数 m。对每个候选元素 p，集合成员条件是 p 为素数且整除 m。",
+      "scope_and_credit": "P 是冻结题面的记号，Lean 使用 Mathlib 的现有定义。素因子为集合成员，幂次不计入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 x 为 1，则 y 大于 1 且有素因子，第一项的集合相等已经失败。",
+      "clause": "offset-zero",
+      "conclusion": "这条合取式比较第一项的完整素因子集合，并与偏移一、二的等式同时成立。",
+      "definitions": "对每个起点单独应用 Nat.primeFactors，得到第一项所属的素因子集合。",
+      "dependencies": "此处使用 Mathlib 有限集相等及 Nat.primeFactors。第一项无需作任何偏移计算。",
+      "hypotheses": "x 和 y 都为正，因而有限集中的成员恰好是整除相应起点的素数。",
+      "nonvacuity": "例如 2 与 8 都只有素因子 2，说明这一条等式可以在两个不同的正整数上成立。",
+      "quantifiers": "偏移零的等式对存在量词绑定的同一对起点 x、y 求值，没有引入另一对整数。",
+      "scope_and_credit": "此等式是第 850 题题首的第一组配对条件。1980 年文章用整段的最小公倍数比较并集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小的允许起点为 1，其偏移一的项为 2。两端均无需使用零的素因子集。",
+      "clause": "offset-one",
+      "conclusion": "这条合取式要求两组整数的第二项具有完全相同的素因子集合。",
+      "definitions": "先对两个起点各作一次自然数加法，再分别取结果的素因子集合。",
+      "dependencies": "这一项使用自然数加法和 Mathlib 的 Nat.primeFactors，两者足以表达对应集合。",
+      "hypotheses": "正性在加一后仍然成立，题面和 Lean 都用同一个偏移同时作用于两个起点。",
+      "nonvacuity": "起点 2、8 的第二项为 3、9，素因子集合均为 {3}，而这组起点在第三项失配。",
+      "quantifiers": "同一对存在见证 x、y 分别加一，第二项比较不另行量化新的起点。",
+      "scope_and_credit": "1963 年第 60 题的参数族匹配偏移零和一。第 850 题还要求偏移二的等式成立。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1963 年两项参数族可取 x=2、y=8。第三项 4 和 10 的素因子集合分别为 {2} 和 {2, 5}。",
+      "clause": "offset-two",
+      "conclusion": "偏移二的等式补齐了第 850 题要求的第三项匹配。三处相等共同构成见证条件。",
+      "definitions": "对两个起点各加二，再取第三项的全部素因子组成有限集。",
+      "dependencies": "第三项由自然数加二和 Nat.primeFactors 相等表达。2016 年定理的条件性否证另依赖贝克的显式 abc 猜想。",
+      "hypotheses": "两个候选起点的第三项均为正整数。冻结目标的合取式同时要求三个位置相等。",
+      "nonvacuity": "起点 3 和 8 的全段素因子并集同为 {2, 3, 5}，但第一项的集合已不同。并集相等不足以逐项匹配。",
+      "quantifiers": "第三处等式仍对同一对存在见证 x、y 求值，偏移固定为二。",
+      "scope_and_credit": "Shorey 与 Tijdeman 的定理 9.1 对这个完整三项条件给出条件否定。1996 年 Er96b 的精确原句和原页仍待核。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "880f34c082270f84b80ccc8cbd09c6d41fbd365ebce03c8fbb133767ba2c2d50",
+  "repository": "lean4human/L4H-20261216-043554-DF78-ThreeConsecutiveIntegersWithMatchingPrimeDivisorSets",
+  "reviewer_operation": "site-review-el8j0qoJMPUpc5Oa1aqvNnFz5RaNF1VehkVPyaAdv8o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 E850 索引题首提供完整的三项逐位存在性原问。2016 年预印本 v1 第 13 页第 9 节定理 9.1 明确采用正整数起点和偏移 0、1、2，否定结论以贝克的显式 abc 猜想为前提。1963 年第 60 题只要求两项匹配，1980 年文章比较连续整段的素因子并集。Er96b 出版社预览只证实章节书目及印刷第 333–335 页，精确三项提问的首发原句、原页与年份待核。冻结双语题名、题面、出处和假设与同版管理详情一致，KaTeX 0.19.1 已渲染中英共 12 处公式。来源标为在线问题索引，题型和目标题类均为开放问题。Formal Conjectures 的固定声明保留证明占位符。",
+  "source_digest": "d1811b1e1f1344f09a36bb30d54722e627656b8de01aa428e0aa3ac1059fa6a5",
+  "target_id": "proposition"
+}
