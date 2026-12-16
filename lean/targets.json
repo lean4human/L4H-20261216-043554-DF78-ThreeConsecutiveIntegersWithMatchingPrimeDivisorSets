@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-043554-DF78-ThreeConsecutiveIntegersWithMatchingPrimeDivisorSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e03902a61aca315d15c9484e1284dfe4a723495aa404f31c0e681081a65ac1f9",
+      "source": {
+        "revision": "ea2c00875ff44176470762498b0916091abb2838",
+        "path": "README.md",
+        "sha256": "81a487b4eceba0b9bb40db6e34d93f51c5e33291e5341678bb6ac48e0259276f",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Opening question of Erdős Problems, Problem 850. The exact positive-integer predicate and its conditional exclusion are in Shorey and Tijdeman, 2016, section 9, Theorem 9.1.",
+        "prior_credit": "The index attributes Problem 850 to Paul Erdős under the name Erdős–Woods. The first primary wording and year of the exact three-term question remain unverified. Thomas F. Bloom edited the indexed formulation. Shorey and Tijdeman proved the negative answer assuming Baker’s explicit abc conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there positive integers $x<y$ for which all three equalities hold?\n\n$$\nP(x)=P(y),\\qquad P(x+1)=P(y+1),\\qquad P(x+2)=P(y+2).\n$$",
+          "title": "The three-term Erdős–Woods question on matching prime divisor sets",
+          "value": "The statement asks whether two different triples have identical prime divisor sets at each corresponding position. Its truth or falsity answers the three-term question."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $x<y$，使下列三个等式同时成立？\n\n$$\nP(x)=P(y),\\qquad P(x+1)=P(y+1),\\qquad P(x+2)=P(y+2).\n$$",
+          "title": "埃尔德什–伍兹问题的三项逐项素因子集相同版本",
+          "value": "命题询问两组三个相邻正整数能否在每个对应位置拥有相同的素因子集合。证明或否证该存在命题都能回答三项提问。"
+        }
+      }
+    }
+  }
 }
